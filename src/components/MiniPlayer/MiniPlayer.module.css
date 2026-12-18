@@ -1,0 +1,88 @@
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.player {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 500;
+  background: rgba(18, 18, 18, 0.96);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; gap: 24px;
+  padding: 10px 24px;
+  animation: slideUp 0.3s ease-out;
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.4);
+}
+
+.info {
+  display: flex; align-items: center; gap: 12px;
+  min-width: 200px; flex-shrink: 0;
+}
+.cover {
+  width: 44px; height: 44px; border-radius: 6px;
+  object-fit: cover; flex-shrink: 0;
+}
+.meta {
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.title {
+  color: #fff; font-weight: 700; font-size: 0.95rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.artist {
+  font-size: 0.8rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  cursor: pointer; transition: filter 0.4s, color 0.4s;
+}
+.artistBlurred {
+  color: #aaa; filter: blur(5px);
+  user-select: none;
+}
+.artistBlurred:hover { filter: blur(3px); }
+.artistRevealed {
+  color: #aaa; filter: none;
+}
+
+.controls {
+  flex: 1; display: flex; align-items: center; gap: 12px;
+}
+.playBtn {
+  background: none; border: none; color: #fff; font-size: 1.3rem;
+  cursor: pointer; width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: background 0.15s;
+}
+.playBtn:hover { background: rgba(255,255,255,0.1); }
+
+.time {
+  color: #aaa; font-size: 0.78rem; min-width: 36px;
+  text-align: center; flex-shrink: 0; font-variant-numeric: tabular-nums;
+}
+
+.seekBar {
+  flex: 1; height: 4px; background: rgba(255,255,255,0.15);
+  border-radius: 2px; position: relative; cursor: pointer;
+  transition: height 0.15s;
+}
+.seekBar:hover { height: 6px; }
+.seekBar:hover .seekThumb { opacity: 1; transform: translateX(-50%) scale(1); }
+
+.seekFill {
+  position: absolute; left: 0; top: 0; height: 100%;
+  background: #1db954; border-radius: 2px; pointer-events: none;
+  transition: width 0.1s linear;
+}
+.seekThumb {
+  position: absolute; top: 50%; transform: translateX(-50%) scale(0);
+  width: 12px; height: 12px; border-radius: 50%;
+  background: #fff; pointer-events: none;
+  opacity: 0; transition: opacity 0.15s, transform 0.15s;
+  margin-top: -6px;
+}
+
+.closeBtn {
+  background: none; border: none; color: #555; font-size: 1rem;
+  cursor: pointer; padding: 4px 8px; flex-shrink: 0;
+  transition: color 0.2s;
+}
+.closeBtn:hover { color: #fff; }

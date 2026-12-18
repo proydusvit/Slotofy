@@ -1,0 +1,77 @@
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(32px) scale(0.88); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(4px); display: flex; align-items: center;
+  justify-content: center; z-index: 1000;
+  animation: overlayIn 0.2s ease forwards;
+}
+.machine {
+  width: 420px; height: 420px;
+  background: linear-gradient(160deg, #0a0a1a, #12122d);
+  border: 3px solid #ffd700; border-radius: 20px;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; position: relative;
+  box-shadow: 0 0 40px rgba(255,215,0,0.3);
+  animation: modalIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.close {
+  position: absolute; top: 12px; right: 16px;
+  background: none; border: none; color: #aaa; font-size: 1.2rem; cursor: pointer;
+}
+.title { font-size: 1.8rem; font-weight: 900; color: #ffd700; margin-bottom: 4px; }
+.subtitle { color: #ccc; font-size: 0.85rem; margin-bottom: 24px; }
+
+.coinScene {
+  perspective: 600px;
+  width: 120px; height: 120px;
+  margin-bottom: 28px;
+}
+.coin {
+  width: 120px; height: 120px;
+  position: relative; transform-style: preserve-3d;
+  transition: transform 0s;
+}
+@keyframes coinFlipWin {
+  0%   { transform: rotateY(0); }
+  100% { transform: rotateY(1440deg); }
+}
+@keyframes coinFlipLose {
+  0%   { transform: rotateY(0); }
+  100% { transform: rotateY(1620deg); }
+}
+.flipWin  { animation: coinFlipWin  1.5s ease-out forwards; }
+.flipLose { animation: coinFlipLose 1.5s ease-out forwards; }
+
+.front, .back {
+  position: absolute; inset: 0; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 1rem; font-weight: 900; backface-visibility: hidden;
+  border: 4px solid #ffd700;
+}
+.front { background: radial-gradient(circle, #ffd700, #b8860b); color: #3d2b00; }
+.back  { background: radial-gradient(circle, #c0c0c0, #808080); color: #222; transform: rotateY(180deg); }
+
+.actionBtn {
+  background: linear-gradient(135deg, #ff4500, #ff6a00); border: none; color: #fff;
+  font-size: 1rem; font-weight: 700; padding: 12px 28px; border-radius: 50px; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(255,69,0,0.4);
+}
+.actionBtn:hover { transform: translateY(-2px); }
+.spinningText { color: #ffd700; font-size: 1rem; letter-spacing: 2px; }
+.resultBox { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.winText  { font-size: 1.4rem; font-weight: 900; color: #ffd700; }
+.loseText { font-size: 1.2rem; color: #ff6666; font-weight: 700; }
+.nextBtn {
+  background: linear-gradient(135deg, #1db954, #17a349); border: none; color: #fff;
+  font-size: 1rem; font-weight: 700; padding: 12px 28px; border-radius: 50px; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(29,185,84,0.4);
+}
+.nextBtn:hover { transform: translateY(-2px); }

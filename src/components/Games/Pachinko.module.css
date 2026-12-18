@@ -1,0 +1,60 @@
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(4px); display: flex; align-items: center;
+  justify-content: center; z-index: 1000;
+}
+.machine {
+  width: 420px; height: 420px;
+  background: linear-gradient(160deg, #0a0a1a, #12122d);
+  border: 3px solid #ffd700; border-radius: 20px;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; position: relative;
+  box-shadow: 0 0 40px rgba(255,215,0,0.3);
+}
+.close {
+  position: absolute; top: 12px; right: 16px;
+  background: none; border: none; color: #aaa; font-size: 1.2rem; cursor: pointer;
+}
+.title { font-size: 1.8rem; font-weight: 900; color: #ffd700; margin-bottom: 2px; }
+.subtitle { color: #ccc; font-size: 0.85rem; margin-bottom: 10px; }
+
+.board {
+  position: relative; width: 300px; height: 320px;
+  background: rgba(255,255,255,0.03); border: 1px solid #333; border-radius: 8px;
+  margin-bottom: 10px; overflow: hidden;
+}
+.peg {
+  position: absolute; width: 8px; height: 8px; border-radius: 50%;
+  background: #ffd700; transform: translate(-50%, -50%);
+}
+.slot {
+  position: absolute; bottom: 0; width: 40px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; border-radius: 4px 4px 0 0;
+}
+.slotWin  { background: rgba(29,185,84,0.3); border: 1px solid #1db954; }
+.slotLose { background: rgba(255,69,0,0.2); border: 1px solid #ff4500; }
+
+.ball {
+  position: absolute; width: 14px; height: 14px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #90c0ff);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 6px rgba(144,192,255,0.7);
+}
+
+.spinningText { color: #ffd700; font-size: 1rem; letter-spacing: 2px; }
+.resultBox { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.winText  { font-size: 1.3rem; font-weight: 900; color: #ffd700; }
+.loseText { font-size: 1.1rem; color: #ff6666; font-weight: 700; }
+.actionBtn {
+  background: linear-gradient(135deg, #ff4500, #ff6a00); border: none; color: #fff;
+  font-size: 1rem; font-weight: 700; padding: 12px 28px; border-radius: 50px; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(255,69,0,0.4);
+}
+.actionBtn:hover { transform: translateY(-2px); }
+.nextBtn {
+  background: linear-gradient(135deg, #1db954, #17a349); border: none; color: #fff;
+  font-size: 1rem; font-weight: 700; padding: 12px 28px; border-radius: 50px; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(29,185,84,0.4);
+}
+.nextBtn:hover { transform: translateY(-2px); }
